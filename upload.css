@@ -1,0 +1,103 @@
+
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    min-height:100vh;
+}
+
+.upload-container{
+    width:90%;
+    max-width:750px;
+
+    margin:40px auto;
+    padding:35px;
+
+    background:white;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.2);
+}
+
+.upload-container h1{
+    text-align:center;
+    color:#4f46e5;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#333;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:15px;
+
+    border:2px solid #e5e7eb;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    box-sizing:border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#06b6d4;
+}
+
+textarea{
+    height:120px;
+    resize:none;
+}
+
+.upload-btn{
+    width:100%;
+    margin-top:25px;
+
+    padding:18px;
+
+    border:none;
+    border-radius:15px;
+
+    font-size:20px;
+    font-weight:bold;
+
+    color:white;
+
+    background:linear-gradient(
+    135deg,
+    #4f46e5,
+    #06b6d4
+    );
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.upload-btn:hover{
+    transform:translateY(-4px);
+}
+
+.upload-btn:active{
+    transform:translateY(0);
+}

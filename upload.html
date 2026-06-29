@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Past Question</title>
+    <link rel="stylesheet" href="upload.css">
+</head>
+
+<body>
+
+<div class="upload-container">
+
+    <h1>Upload Past Question</h1>
+
+    <p class="subtitle">
+        Upload and share past questions with students
+    </p>
+
+    <form action="http://localhost:8081/upload"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label>Course Code</label>
+        <input type="text" name="course" required>
+
+        <label> Year</label>
+        <select name="year" required>
+            <option value="">Select Year</option>
+            <option>2026</option>
+            <option>2025</option>
+            <option>2024</option>
+            <option>2023</option>
+        </select>
+
+        <label> Upload File (PDF/DOCX)</label>
+        <input type="file" name="pdfFile" required>
+
+        <button type="submit" class="upload-btn">
+            Upload Question
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

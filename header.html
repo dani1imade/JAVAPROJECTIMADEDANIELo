@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Questions Portal</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .timer-top-corner {
+            position: fixed;
+            top: 20px; /* Aligns to the top edge */
+            right: 20px; /* Aligns to the right side (the end) */
+            background: rgba(30, 41, 59, 0.95); /* Dark slate background */
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            z-index: 9999; /* Keeps it layered on top of headers */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .timer-top-corner:hover {
+            transform: scale(1.03);
+            background: #1e293b;
+        }
+
+        .timer-header {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 2px;
+            text-align: center;
+        }
+
+        .timer-display {
+            font-size: 16px;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums; /* Keeps digits stable so text doesn't wiggle */
+            color: #38bdf8; /* Vibrant light blue */
+        }
+    </style>
+</head>
+<body>
+
+<div id="site-timer-clock" class="timer-top-corner">
+    <div class="timer-header">Time Spent</div>
+    <div class="timer-display">
+        <span id="timer-hours">00</span>h : 
+        <span id="timer-minutes">00</span>m : 
+        <span id="timer-seconds">00</span>s
+    </div>
+</div>
+
+<div class="container">
+
+    <header class="header">
+        <h1>📚 Welcome to Daniel Past Questions</h1>
+        <p class="welcome">Your complete student learning portal</p>
+    </header>
+
+    <div class="search-container">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search Past Questions..."
+        >
+    </div>
+
+    <div class="button-row">
+        <a class="main-btn" href="pastquestions.php">📚 Access Past Questions</a>
+        <a class="main-btn" href="upload.html">📤 Upload Past Questions</a>
+        <a class="main-btn" href="cgpa.html">🧮 CGPA Calculator</a>
+    </div>
+
+    <div class="menu">
+        <a href="courses.html">📚 Browse Courses</a>
+        <a href="read.html">🔊 Read Out</a>
+        <a href="quiz.html">🎯 Practice Quiz</a>
+        <a href="cal.html">🧮 Calculator</a>
+    </div>
+
+</div> <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+
+        // 1. Search Box Navigation and Filtering Logic
+        if (searchInput) {
+            searchInput.addEventListener("keydown", function(e){
+                if(e.key === "Enter"){
+                    window.location.href = "search.php?q=" + encodeURIComponent(this.value);
+                }
+            });
+
+            searchInput.addEventListener("keyup", () => {
+                let filter = searchInput.value.toLowerCase();
+                document.querySelectorAll(".card").forEach(card => {
+                    let text = card.textContent.toLowerCase();
+                    card.style.display = text.includes(filter) ? "block" : "none";
+                });
+            });
+        }
+
+        // 2. Browser Clock Logic
+        if (!sessionStorage.getItem("siteStartTime")) {
+            sessionStorage.setItem("siteStartTime", Date.now().toString());
+        }
+
+        const startTime = parseInt(sessionStorage.getItem("siteStartTime"));
+        const hoursElement = document.getElementById("timer-hours");
+        const minutesElement = document.getElementById("timer-minutes");
+        const secondsElement = document.getElementById("timer-seconds");
+
+        function updateTimer() {
+            const elapsedTime = Date.now() - startTime;
+            const totalSeconds = Math.floor(elapsedTime / 1000);
+            
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            if (hoursElement && minutesElement && secondsElement) {
+                hoursElement.textContent = String(hours).padStart(2, '0');
+                minutesElement.textContent = String(minutes).padStart(2, '0');
+                secondsElement.textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    });
+</script>
+<script src="screen-reader.js"></script>
+<script src="talk.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Quiz Generator</title>
+    <link rel="stylesheet" href="portal.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .config-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .config-row label {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .config-row select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            background-color: white;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            outline: none;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #10b981, #22c55e);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .action-btn:hover { transform: scale(1.02); }
+        .action-btn:disabled { background: #9ca3af; cursor: not-allowed; transform: none; }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px 20px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover { background: rgba(255, 255, 255, 0.25); }
+        
+        .correct { background: #10b981 !important; border-color: #10b981; font-weight: bold; }
+        .wrong { background: #ef4444 !important; border-color: #ef4444; }
+        
+        #quiz-area, #score-screen { display: none; }
+        
+        .nav-links { margin-top: 25px; text-align: center; }
+        .nav-links a { color: #a5f3fc; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>🤖 AI Quiz Generator</h2>
+    
+    <div id="setup-area">
+        <p>Configure your preferences and paste your notes below to build your custom interactive test:</p>
+        
+        <div class="config-row">
+            <label for="numQuestions">Number of Questions:</label>
+            <select id="numQuestions">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="20">20 Questions</option>
+                <option value="30">30 Questions</option>
+                <option value="50">50 Questions</option>
+                <option value="100">100 Questions</option>
+            </select>
+        </div>
+
+        <textarea id="notesInput" placeholder="Paste your study details, lecture notes, or slides here..."></textarea>
+        <button id="generateBtn" class="action-btn">Generate Quiz</button>
+    </div>
+
+    <div id="quiz-area">
+        <h3 id="questionNumber" style="color: #a5f3fc;">Question 1 of 10</h3>
+        <p id="questionText" style="font-size: 19px; line-height: 1.5; font-weight: bold; margin-bottom: 20px;"></p>
+        <div id="optionsBox"></div>
+    </div>
+
+    <div id="score-screen" style="text-align: center;">
+        <h3>🎉 Quiz Complete!</h3>
+        <p id="finalScore" style="font-size: 26px; font-weight: bold; color: #a5f3fc; margin-bottom: 25px;"></p>
+        <button class="action-btn">Try Another Topic</button>
+    </div>
+
+    <div class="nav-links">
+        <a href="quiz.html">← Back to Student Dashboard</a>
+    </div>
+</div>
+
+    <script src="quiz.js"></script>
+   <script src="read.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Portal Assistant</title>
+    <style>
+        /* Blends cleanly with your existing portal.css aesthetics */
+        body { 
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #4f46e5, #06b6d4); 
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .search-container { 
+            display: flex; 
+            gap: 12px; 
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 30px; 
+        }
+
+        input { 
+            flex: 1; 
+            padding: 18px; 
+            font-size: 18px; 
+            border: none; 
+            border-radius: 50px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            outline: none;
+            color: #333;
+        }
+
+        button { 
+            padding: 0 30px; 
+            font-size: 18px; 
+            font-weight: bold;
+            cursor: pointer; 
+            background: linear-gradient(135deg, #10b981, #22c55e); /* Matches your portal's submit/add green gradients */
+            color: white; 
+            border: none; 
+            border-radius: 50px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+        }
+
+        button:disabled { 
+            background: #9ca3af; 
+            cursor: not-allowed; 
+            transform: none;
+        }
+
+        #search-results { 
+            width: 100%;
+            max-width: 660px;
+            padding: 20px; 
+            border-radius: 15px; 
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none; 
+        }
+
+        #search-results strong {
+            font-size: 1.1rem;
+            color: #a5f3fc; /* Bright cyan accent text for readability */
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        #answer-text {
+            margin: 0;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Ask our AI Assistant</h2>
+
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="Type your academic question here...">
+        <button id="search-btn" onclick="executeSearch()">Search</button>
+    </div>
+
+    <div id="search-results">
+        <strong>✨ AI Answer:</strong>
+        <p id="answer-text"></p>
+    </div>
+
+    <script>
+        async function executeSearch() {
+            const queryInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+            const resultsDiv = document.getElementById('search-results');
+            const answerText = document.getElementById('answer-text');
+
+            const query = queryInput.value.trim();
+            if (!query) return; 
+
+            searchBtn.disabled = true;
+            searchBtn.innerText = 'Searching...';
+            resultsDiv.style.display = 'block';
+            answerText.innerText = 'Thinking...';
+
+            try {
+                const response = await fetch('http://localhost:5000/api/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    answerText.innerText = data.answer;
+                } else {
+                    answerText.innerText = data.error || 'An error occurred.';
+                }
+            } catch (err) {
+                console.error(err);
+                answerText.innerText = 'Could not connect to the backend server. Make sure server.js is running!';
+            } finally {
+                searchBtn.disabled = false;
+                searchBtn.innerText = 'Search';
+            }
+        }
+    </script>
+<script src="screen-reader.js"></script>
+
+</body>
+</html>

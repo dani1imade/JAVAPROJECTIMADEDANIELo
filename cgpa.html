@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CGPA Calculator</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+
+<body>
+
+<div class="cgpa-wrapper">
+
+    <h1> CGPA Calculator</h1>
+
+    <p class="subtitle">
+        Add your courses, units and grades to calculate CGPA
+    </p>
+
+    <div id="courses">
+
+        <div class="course-row">
+
+            <input type="text" placeholder="Course Name">
+
+            <input type="number" class="unit" placeholder="Unit">
+
+            <select class="grade">
+                <option value="5">A</option>
+                <option value="4">B</option>
+                <option value="3">C</option>
+                <option value="2">D</option>
+                <option value="1">E</option>
+                <option value="0">F</option>
+            </select>
+
+            <button class="delete-btn" onclick="deleteCourse(this)">
+               Delete
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="btn-group">
+
+        <button onclick="addCourse()" class="btn add">
+             Add Course
+        </button>
+
+        <button onclick="calculateCGPA()" class="btn calc">
+            Calculate CGPA
+        </button>
+
+    </div>
+
+    <div class="result-box">
+        <h2 id="result">CGPA: 0.00</h2>
+    </div>
+    <a href="header.html">Back to Student Dashboard</a>
+</div>
+
+<script>
+function addCourse(){
+    let container = document.getElementById("courses");
+    let row = document.createElement("div");
+    row.className = "course-row";
+
+    row.innerHTML = `
+        <input type="text" placeholder="Course Name">
+        <input type="number" class="unit" placeholder="Unit">
+        <select class="grade">
+            <option value="5">A</option>
+            <option value="4">B</option>
+            <option value="3">C</option>
+            <option value="2">D</option>
+            <option value="1">E</option>
+            <option value="0">F</option>
+        </select>
+        <button class="delete-btn" onclick="deleteCourse(this)">Delete</button>
+    `;
+    container.appendChild(row);
+}
+
+function deleteCourse(btn){
+    btn.parentElement.remove();
+}
+
+// Intercepts the click, bypasses browser math, and asks the Java server for the answer
+async function calculateCGPA(){
+    let units = document.querySelectorAll(".unit");
+    let grades = document.querySelectorAll(".grade");
+    let resultDisplay = document.getElementById("result");
+
+    let courseList = [];
+
+    // Bundle our DOM elements into a lightweight JSON schema array
+    for(let i = 0; i < units.length; i++){
+        let unitValue = parseFloat(units[i].value);
+        let gradeValue = parseFloat(grades[i].value);
+
+        if(isNaN(unitValue) || unitValue <= 0){
+            continue; 
+        }
+
+        courseList.push({
+            unit: unitValue,
+            grade: gradeValue
+        });
+    }
+
+    if(courseList.length === 0){
+        resultDisplay.innerText = "CGPA: 0.00";
+        return;
+    }
+
+    try {
+        resultDisplay.innerText = "Calculating...";
+
+        // Pointing to your local CgpaServer running on port 8080
+        const response = await fetch('http://localhost:8085/api/cgpa', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ courses: courseList })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            resultDisplay.innerText = "CGPA: " + data.cgpa;
+        } else {
+            resultDisplay.innerText = "Error: " + data.error;
+        }
+    } catch (err) {
+        resultDisplay.innerText = "Backend Server Offline";
+        console.error("Could not reach Java backend execution context:", err);
+    }
+}
+</script>
+
+</body>
+</html>
